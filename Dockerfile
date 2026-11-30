@@ -20,8 +20,14 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-av
 WORKDIR /var/www/html
 COPY . .
 
-RUN composer install --no-dev --optimize-autoloader --no-interaction \
-    && if [ -f package.json ]; then npm ci && npm run build; fi
+RUN composer install --no-interaction \
+    && ([ -f .env.example ] && cp .env.example .env || touch .env) \
+    && (grep -q "^APP_KEY=" .env || echo "APP_KEY=" >> .env) \
+    && php artisan key:generate --force \
+    && if php artisan list --raw | grep -q "wayfinder:generate"; then php artisan wayfinder:generate; fi \
+    && if [ -f package.json ]; then npm ci && npm run build; fi \
+    && rm -f .env \
+    && composer install --no-dev --optimize-autoloader --no-interaction
 
 RUN chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache

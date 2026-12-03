@@ -9,11 +9,6 @@ use App\Models\Plan;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
-/**
- * Vista pública para el cliente del gimnasio: con su DNI consulta el estado de
- * su membresía. Solo expone datos mínimos (nombre de pila, plan, fechas, saldo,
- * visitas); nunca apellido, DNI, teléfono ni datos de otros miembros.
- */
 class PortalClienteController extends Controller
 {
     public function index()
@@ -80,7 +75,6 @@ class PortalClienteController extends Controller
             ]);
 
         return [
-            // Solo el nombre de pila
             'nombre'    => explode(' ', trim($miembro->nombre))[0],
             'codigo'    => 'M-' . str_pad($miembro->idMiembro, 4, '0', STR_PAD_LEFT),
             'membresia' => $membresia ? [

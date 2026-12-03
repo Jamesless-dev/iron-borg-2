@@ -14,7 +14,6 @@ use Carbon\CarbonInterface;
 
 class AsistenciaController extends Controller
 {
-    /** P-05 · Control de asistencia */
     public function index(Request $request)
     {
         $fecha = $this->fechaConsulta($request->query('fecha'));
@@ -302,7 +301,7 @@ class AsistenciaController extends Controller
                 'valorNuevo'    => 'Vencida',
                 'fechaHora'     => now(),
                 'idMembresia'   => $membresia->idMembresia,
-                'idUsuario'     => null, // SISTEMA (CUS-11 FA-01)
+                'idUsuario'     => null, 
             ]);
         });
         $membresia->refresh();

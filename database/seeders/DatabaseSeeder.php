@@ -2,23 +2,17 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
-{
-    $this->call([
-        UsuarioSeeder::class,
-        // ParametroSistemaSeeder::class, // Si lo creaste
-        // PlanSeeder::class, // Si lo creaste
-    ]);
-}
+    {
+        // El orden importa: los miembros necesitan usuarios y planes ya creados
+        $this->call([
+            UsuarioSeeder::class,
+            PlanSeeder::class,
+            MiembroSeeder::class,
+        ]);
+    }
 }
